@@ -103,6 +103,10 @@ jobs:
       web: ${{ steps.m.outputs.web }}
     steps:
       - uses: actions/checkout@v4
+      - name: Validate source repository
+        env:
+          SOURCE_REPO: ${{ inputs.source_repo }}
+        run: python3 scripts/validate_source_repo.py "$SOURCE_REPO"
       - name: Check setup
         run: |
           test -s results_public.pem || { echo "::error::results_public.pem is missing: run ./setup.sh first"; exit 1; }
